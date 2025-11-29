@@ -158,6 +158,8 @@ bool QuadMesh::InitMesh(int meshSize,Vector3 origin,double meshLength,double mes
 	std::vector<float>().swap(normalsVBO);
 	std::vector<unsigned int>().swap(indices);
 
+	float textureRepeat = 1.0f; 
+
 	for(int i=0; i< meshSize+1; i++)
 	{
 		for(int j=0; j< meshSize+1; j++)
@@ -171,7 +173,9 @@ bool QuadMesh::InitMesh(int meshSize,Vector3 origin,double meshLength,double mes
 			addVertex(meshpt.x, meshpt.y, meshpt.z);
 
 			// compute texture coordinates for each minature quad in mesh
-			vertices[currentVertex].texcoord.set((float)j / (float)meshSize, (float)i / (float)meshSize, 0.0f);
+            float u = ((float)j / (float)meshSize) * textureRepeat;
+            float v = ((float)i / (float)meshSize) * textureRepeat;
+            vertices[currentVertex].texcoord.set(u, v, 0.0f);
 
 
 			currentVertex++;

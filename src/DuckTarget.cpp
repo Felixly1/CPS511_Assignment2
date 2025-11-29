@@ -26,7 +26,7 @@ GLuint DuckTarget::bullseyeShaderProgram = 0;
 
 void DuckTarget::initShader() {
     // Load the shaders from files
-    bullseyeShaderProgram = ShaderUtils::loadShaders("src/bullseye.vert", "src/bullseye.frag");
+    bullseyeShaderProgram = ShaderUtils::loadShaders("data/shaders/bullseye.vert", "data/shaders/bullseye.frag");
 }
 
 DuckTarget::DuckTarget(float duckX, float duckY, float duckZ, bool rightToLeft)
@@ -163,11 +163,11 @@ void DuckTarget::draw()
   glPopMatrix();
 }
 
-
 void DuckTarget::flip()
 {
 	flipped = true;
 }
+
 
 void DuckTarget::animate(bool wave)
 {

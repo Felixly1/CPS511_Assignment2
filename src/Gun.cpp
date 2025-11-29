@@ -91,11 +91,10 @@ void Gun::checkCollisions(DuckTarget* duck, int& score) {
             float dist = sqrt(dX*dX + dY*dY + dZ*dZ);
 
             if (dist < hitThreshold) {
-                score++;
-
                 duck->flip();
                 bullets[i].active = false;
                 bullets.erase(bullets.begin() + i);
+                score++;
                 i--;
             }
         }
@@ -138,9 +137,7 @@ void Gun::draw()
             gluCylinder(gluNewQuadric(), 0.5, 0.5, 1.0, 20, 20);
         glPopMatrix();
 
-
-
-
+        //Draw Crosshair
         glMaterialfv(GL_FRONT, GL_AMBIENT, crosshair_ambient);
         glMaterialfv(GL_FRONT, GL_SPECULAR, crosshair_specular);
         glMaterialfv(GL_FRONT, GL_DIFFUSE, crosshair_diffuse);

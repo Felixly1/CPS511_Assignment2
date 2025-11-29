@@ -20,7 +20,7 @@ int meshSize = 16;
 QuadMesh* groundMesh = NULL;
 
 //Measurments of Bottom booth, 
-float boothWidth = 10.0;
+float boothWidth = 12.0;
 float boothLength = 3.0;
 float boothDepth = 3.0;
 float boothDistance = -3.0;
@@ -179,13 +179,12 @@ void display(void)
                 drawSineWaveMesh();
             glPopMatrix();
         drawBooth();
+        glPushMatrix();
+            glTranslatef(0.0f, -boothLength, boothDepth*1.7f);
+            scoreboard->draw(score);
+        glPopMatrix();
     glPopMatrix();
 
-    //Draw Scoreboard
-    glPushMatrix();
-        glTranslatef(0.0f, -boothLength, -boothDistance*0.01);
-        scoreboard->draw(score);
-    glPopMatrix();
 
 	// Draw ground mesh
 	glPushMatrix();
@@ -213,13 +212,13 @@ void reshape(int w, int h)
 
 void loadTextures(){
     //Load textures
-    boothTop->loadTexture("src/boothTop.jpg");
-    boothLeftSide->loadTexture("src/watermelonRind.jpg");
-    boothRightSide->loadTexture("src/watermelonRind.jpg");
-    boothFront->loadTexture("src/boothFront.jpg");
-    boothBack->loadTexture("src/watermelonInside.jpg");
+    boothTop->loadTexture("data/textures/watermelonRind.jpg");
+    boothLeftSide->loadTexture("data/textures/watermelonRind.jpg");
+    boothRightSide->loadTexture("data/textures/watermelonRind.jpg");
+    boothFront->loadTexture("data/textures/boothFront.jpg");
+    boothBack->loadTexture("data/textures/watermelonInside.jpg");
 
-    groundMesh->loadTexture("src/watermelonInside.jpg");
+    groundMesh->loadTexture("data/textures/brick.jpg");
 }
 
 void drawDucks() {
@@ -248,7 +247,7 @@ void drawBooth(){
         if (drawBoothFront) {
             glPushMatrix();
             glTranslatef(0, boothLength*0.3, 0);
-            glScalef(11, 3, 1);
+            glScalef(boothWidth, boothLength, boothDepth);
             boothFront->bindTexture();
             boothFront->drawCubeMesh();
             glPopMatrix();
@@ -257,7 +256,7 @@ void drawBooth(){
         // Create Top booth Rectangle
         glPushMatrix();
             glTranslatef(0.0, boothLength*4.5, -boothDepth*0.5);
-            glScalef(boothWidth*1.25, boothLength*0.5, boothDepth);
+            glScalef(boothWidth*1.35, boothLength*0.5, boothDepth);
             boothTop->bindTexture();
             boothTop->drawCubeMesh();
         glPopMatrix();
@@ -265,7 +264,7 @@ void drawBooth(){
         // Create Left booth Rectangle
         glPushMatrix();
             glTranslatef(-boothWidth*1.2, boothLength, -boothDepth/2);
-            glScalef(boothWidth*0.1, boothLength*3, boothDepth);
+            glScalef(boothWidth*0.15, boothLength*3, boothDepth);
             glRotatef(-90.0, 1.0, 0.0, 0.0);
             boothLeftSide->bindTexture();
             boothLeftSide->drawCubeMesh();
@@ -274,7 +273,7 @@ void drawBooth(){
         // Create Right booth Rectangle
         glPushMatrix();
             glTranslatef(boothWidth*1.2, boothLength, -boothDepth/2);
-            glScalef(boothWidth*0.1, boothLength*3, boothDepth);
+            glScalef(boothWidth*0.15, boothLength*3, boothDepth);
             glRotatef(90.0, 1.0, 0.0, 0.0);
             boothRightSide->bindTexture();
             boothRightSide->drawCubeMesh();
@@ -321,7 +320,7 @@ void keyboard(unsigned char key, int x, int y)
 
 void mouseMotion(int x, int y) {
 
-    if (gun != NULL) {
+    if (gun != NULL && !stop) {
         gun->animateMovement(x, y, vWidth, vHeight);
     }
 
@@ -357,14 +356,16 @@ void animationHandler(int param)
         duckTarget4->animate(waveMotion);
         duckTarget5->animate(waveMotion);
 
-        // NEW: Update Bullets and Check Collisions
+        //Update Bullets and Check Collisions
         if (gun != NULL) {
             gun->updateBullets();
-            gun->checkCollisions(duckTarget1, score);
-            gun->checkCollisions(duckTarget2, score);
-            gun->checkCollisions(duckTarget3, score);
-            gun->checkCollisions(duckTarget4, score);
-            gun->checkCollisions(duckTarget5, score);
+            // Check collisions only when duck is not flipped 
+            !duckTarget1->isFlipped() ? gun->checkCollisions(duckTarget1, score) : void();
+            !duckTarget2->isFlipped() ? gun->checkCollisions(duckTarget2, score) : void();
+            !duckTarget3->isFlipped() ? gun->checkCollisions(duckTarget3, score) : void();
+            !duckTarget4->isFlipped() ? gun->checkCollisions(duckTarget4, score) : void();
+            !duckTarget5->isFlipped() ? gun->checkCollisions(duckTarget5, score) : void();
+
         }
     }
        
